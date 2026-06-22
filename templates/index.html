@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Management System</title>
+</head>
+
+<body>
+
+<h1>Employee Management System</h1>
+
+<a href="/add">Add Employee</a>
+&nbsp;&nbsp;
+<a href="/departments">Manage Departments</a>
+&nbsp;&nbsp;
+<a href="/dashboard">Dashboard</a>
+&nbsp;&nbsp;
+<a href="/logout">Logout</a>
+
+<br><br>
+
+<form action="/" method="GET">
+    <input type="text"
+           name="search"
+           placeholder="Search by Name or Email">
+
+    <button type="submit">Search</button>
+</form>
+
+<br>
+
+<table border="1">
+
+<tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Phone</th>
+    <th>Department</th>
+    <th>Salary</th>
+    <th>Action</th>
+</tr>
+
+{% for emp in employees %}
+
+<tr>
+    <td>{{ emp[0] }}</td>
+    <td>{{ emp[1] }}</td>
+    <td>{{ emp[2] }}</td>
+    <td>{{ emp[3] }}</td>
+    <td>{{ emp[4] }}</td>
+    <td>{{ emp[5] }}</td>
+
+    <td>
+        <a href="/edit/{{ emp[0] }}">Edit</a>
+        |
+        <a href="/delete/{{ emp[0] }}"
+           onclick="return confirm('Are you sure you want to delete this employee?')">
+           Delete
+        </a>
+    </td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+</body>
+</html>

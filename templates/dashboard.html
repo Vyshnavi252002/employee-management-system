@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+</head>
+<body>
+
+<h1>Employee Dashboard</h1>
+
+<a href="/">Back to Home</a>
+
+<hr>
+
+<h3>Total Employees: {{ total_employees }}</h3>
+
+<h3>Total Departments: {{ total_departments }}</h3>
+
+<h3>
+Highest Salary Employee:
+{{ highest_salary_employee[0] }}
+(Rs. {{ highest_salary_employee[1] }})
+</h3>
+
+<h3>
+Average Salary:
+Rs. {{ "%.2f"|format(average_salary) }}
+</h3>
+
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Departments</title>
+</head>
+<body>
+
+<h1>Departments</h1>
+
+<form method="POST">
+    <input type="text" name="department_name" placeholder="Department Name">
+    <button type="submit">Add Department</button>
+</form>
+
+<br>
+
+<table border="1">
+<tr>
+    <th>ID</th>
+    <th>Department Name</th>
+</tr>
+
+{% for dept in departments %}
+<tr>
+    <td>{{ dept[0] }}</td>
+    <td>{{ dept[1] }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+</body>
+</html>
